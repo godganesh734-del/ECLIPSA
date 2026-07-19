@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+  <title>Eclipsa · Konnagar</title>
+  <!-- Google Fonts: Playfair Display + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,600&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 (Free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0d0a0f;
+      background-image: radial-gradient(circle at 30% 20%, #1a1420 0%, #0d0a0f 90%);
+      font-family: 'Inter', sans-serif;
+      color: #ede8e3;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* glassmorphism & lunar-gold/cosmic-purple accents */
+    .glass {
+      background: rgba(20, 16, 24, 0.65);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    }
+    .gold-glow {
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.15), 0 0 60px rgba(212, 175, 55, 0.05);
+    }
+    .text-gold {
+      color: #D4AF37;
+    }
+    .text-cosmic {
+      color: #9b59b6;
+    }
+    .border-gold {
+      border-color: #D4AF37;
+    }
+    .btn-gold {
+      background: linear-gradient(145deg, #D4AF37, #b8962e);
+      border: none;
+      color: #0d0a0f;
+      font-weight: 600;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.3);
+    }
+    .btn-gold:hover {
+      background: linear-gradient(145deg, #e4c24a, #c9a233);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
+      color: #0d0a0f;
+    }
+    .btn-outline-gold {
+      background: transparent;
+      border: 1.5px solid #D4AF37;
+      color: #ede8e3;
+      transition: 0.3s;
+    }
+    .btn-outline-gold:hover {
+      background: #D4AF37;
+      color: #0d0a0f;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+      display: inline-block;
+      padding-bottom: 8px;
+    }
+    /* navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      padding: 0.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(13, 10, 15, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #D4AF37 0%, #9b59b6 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 1.8rem;
+      align-items: center;
+      list-style: none;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: #d6d0c8;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover {
+      color: #D4AF37;
+      border-bottom-color: #D4AF37;
+    }
+    .btn-book-nav {
+      background: #D4AF37;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #0d0a0f !important;
+      border: none;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .btn-book-nav:hover {
+      background: #e4c24a;
+      transform: scale(1.03);
+      box-shadow: 0 0 30px #D4AF37;
+    }
+    /* hero */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1600&q=80') center/cover no-repeat;
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 2rem 5%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(13, 10, 15, 0.7) 0%, rgba(0,0,0,0.4) 100%);
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.7);
+    }
+    .hero .sub {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      letter-spacing: 0.5px;
+    }
+    .trust-badge {
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      padding: 0.6rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid #D4AF37;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      margin: 0.6rem 0;
+    }
+    .badge-identity {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(155, 89, 182, 0.15);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1.4rem;
+      border-radius: 40px;
+      border: 1px solid #9b59b6;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #d6b8e0;
+      margin: 0.4rem 0;
+    }
+    .pulse-btn {
+      animation: pulseGlow 2.4s infinite;
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.6); }
+      70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+    /* floating whatsapp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #25D366;
+      color: white;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
+      z-index: 999;
+      transition: 0.2s;
+      text-decoration: none;
+      animation: pulseGlow 2.4s infinite;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      background: #20b85f;
+    }
+    /* cards & masonry */
+    .card-cosmic {
+      background: rgba(25, 20, 30, 0.7);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      transition: 0.3s ease;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+    .card-cosmic:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: #D4AF37;
+      box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1), 0 0 30px rgba(212, 175, 55, 0.04);
+    }
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 18px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #1f1b18;
+      border: 1px solid rgba(212, 175, 55, 0.12);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      transition: 0.6s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+    .gallery-item .tag {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      border: 1px solid #D4AF37;
+      color: #ede8e3;
+      letter-spacing: 0.5px;
+    }
+    .gallery-item .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3.4rem;
+      opacity: 0.7;
+      transition: 0.3s;
+      backdrop-filter: blur(2px);
+    }
+    .gallery-item:hover .play-overlay {
+      opacity: 1;
+      background: rgba(0,0,0,0.3);
+    }
+    /* modal */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(20px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 2rem;
+    }
+    .video-modal.active {
+      display: flex;
+    }
+    .modal-content {
+      max-width: 900px;
+      width: 100%;
+      background: #111;
+      border-radius: 40px;
+      overflow: hidden;
+      border: 1px solid #D4AF37;
+      position: relative;
+    }
+    .modal-content video {
+      width: 100%;
+      display: block;
+      max-height: 80vh;
+      background: #000;
+    }
+    .close-modal {
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      font-size: 2.4rem;
+      color: #ede8e3;
+      cursor: pointer;
+      background: rgba(0,0,0,0.4);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #D4AF37;
+      transition: 0.2s;
+    }
+    .close-modal:hover {
+      background: #D4AF37;
+      color: #0d0a0f;
+    }
+    /* map placeholder */
+    .map-container iframe {
+      width: 100%;
+      height: 280px;
+      border-radius: 28px;
+      border: 1px solid #D4AF37;
+      filter: grayscale(0.3) contrast(1.1);
+    }
+    .footer {
+      border-top: 1px solid rgba(212, 175, 55, 0.12);
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+    }
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; gap: 0.6rem; padding: 1rem; }
+      .nav-links { gap: 0.8rem 1.2rem; justify-content: center; }
+      .hero { min-height: 70vh; }
+      .gallery-masonry { grid-template-columns: repeat(2, 1fr); }
+      .whatsapp-float { width: 56px; height: 56px; font-size: 2rem; bottom: 16px; right: 16px; }
+    }
+    @media (max-width: 480px) {
+      .gallery-masonry { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .gallery-item img { height: 170px; }
+    }
+    /* eclipse radiance */
+    .eclipse-badge {
+      background: rgba(155, 89, 182, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.12);
+      border-radius: 60px;
+      padding: 0.7rem 1.8rem;
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar glass">
+    <span class="logo"><i class="fas fa-moon" style="color: #D4AF37; margin-right: 8px; -webkit-text-fill-color: #D4AF37;"></i>ECLIPSA</span>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#celestial">Celestial Glow</a></li>
+      <li><a href="#gallery">Media Gallery</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#booking" class="btn-book-nav"><i class="fas fa-calendar-check"></i> Book</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="trust-badge">
+        <i class="fas fa-star text-gold"></i><i class="fas fa-star text-gold"></i><i class="fas fa-star text-gold"></i><i class="fas fa-star text-gold"></i><i class="fas fa-star-half-alt text-gold"></i>
+        <span>4.7★ Highly-Rated Family Salon · 70+ Reviews</span>
+      </div>
+      <div class="badge-identity">
+        <i class="fas fa-rainbow" style="color:#9b59b6;"></i> LGBTQ+ Friendly & Inclusive Space
+      </div>
+      <h1>Eclipse Ordinary Styling at Konnagar's Premier Family Saloon</h1>
+      <p class="sub"><i class="fas fa-crown text-gold"></i> Where Modern Inclusivity Meets World-Class Hair Couture and Luxury Skincare</p>
+      <a href="#booking" class="btn btn-gold pulse-btn" style="display: inline-block; padding: 1rem 2.8rem; border-radius: 60px; font-size: 1.1rem; text-decoration: none; margin-top: 1.2rem;"><i class="fas fa-spa"></i> Book Your Celestial Session Now</a>
+    </div>
+  </section>
+
+  <!-- ECLIPSE RADIANCE SPOTLIGHT -->
+  <section id="celestial" style="padding: 3rem 1.5rem; max-width: 1400px; margin: 0 auto;">
+    <h2 class="section-title text-gold"><i class="fas fa-feather-alt"></i> Eclipse Radiance Spotlight</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; justify-content: center;">
+      <div class="eclipse-badge"><i class="fas fa-palette text-gold"></i> Global Hair Couture</div>
+      <div class="eclipse-badge"><i class="fas fa-cut text-gold"></i> Creative Texturizing</div>
+      <div class="eclipse-badge"><i class="fas fa-paint-brush text-gold"></i> Bridal Makeover Canvases</div>
+      <div class="eclipse-badge"><i class="fas fa-gem" style="color: #9b59b6;"></i> Advanced Skin Glow</div>
+      <div class="eclipse-badge"><i class="fas fa-hand-sparkles" style="color: #9b59b6;"></i> Artistic Nail Art</div>
+    </div>
+  </section>
+
+  <!-- GALLERY: Eclipsa Transformation Gallery -->
+  <section id="gallery" style="padding: 2rem 1.5rem; max-width: 1400px; margin: 0 auto;">
+    <h2 class="section-title text-gold"><i class="fas fa-images"></i> The Eclipsa Transformation Gallery</h2>
+    <div class="gallery-masonry" style="margin-top: 2rem;">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400&q=80" alt="bridal" /><span class="tag">Flawless Glam</span></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1595475207225-428bdb2ba8f5?w=400&q=80" alt="hair" /><span class="tag">Cosmic Hair</span></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&q=80" alt="skin" /><span class="tag">Skin Eclipse</span></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1580959370944-a9e28e01ab58?w=400&q=80" alt="facial" /><span class="tag">Glow Ritual</span></div>
+      <!-- video cards -->
+      <div class="gallery-item" data-video="https://www.w3schools.com/html/mov_bbb.mp4">
+        <div class="play-overlay"><i class="fas fa-play-circle"></i></div>
+        <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?w=400&q=80" alt="video1" />
+        <span class="tag">Bridal Reel</span>
+      </div>
+      <div class="gallery-item" data-video="https://www.w3schools.com/html/mov_bbb.mp4">
+        <div class="play-overlay"><i class="fas fa-play-circle"></i></div>
+        <img src="https://images.unsplash.com/photo-1583244757405-9a0a0d5a1b7b?w=400&q=80" alt="video2" />
+        <span class="tag">Makeover Reel</span>
+      </div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400&q=80" alt="extra" /><span class="tag">Editorial Glam</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section id="services" style="padding: 3rem 1.5rem; max-width: 1400px; margin: 0 auto;">
+    <h2 class="section-title text-gold"><i class="fas fa-concierge-bell"></i> Our Services</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 2rem; margin-top: 2rem;">
+      <div class="card-cosmic" style="padding: 2rem;"><i class="fas fa-cut text-gold" style="font-size: 2.4rem;"></i><h4>Creative Hair Studio</h4><p style="font-size:0.9rem; opacity:0.8;">Master cuts, global color, keratin, botox & smoothing</p></div>
+      <div class="card-cosmic" style="padding: 2rem;"><i class="fas fa-spa" style="color: #9b59b6; font-size: 2.4rem;"></i><h4>Advanced Skincare & Glow</h4><p style="font-size:0.9rem; opacity:0.8;">Hydra-facials, organic de-tan, crystal radiance</p></div>
+      <div class="card-cosmic" style="padding: 2rem;"><i class="fas fa-paint-brush text-gold" style="font-size: 2.4rem;"></i><h4>Masterclass Bridal & Party</h4><p style="font-size:0.9rem; opacity:0.8;">HD bridal, reception, editorial glam</p></div>
+      <div class="card-cosmic" style="padding: 2rem;"><i class="fas fa-hand-sparkles" style="color: #9b59b6; font-size: 2.4rem;"></i><h4>Luxury Pampering Rituals</h4><p style="font-size:0.9rem; opacity:0.8;">Spa mani-pedis, head spas, family grooming</p></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" style="padding: 2rem 1.5rem; max-width: 1200px; margin: 0 auto;">
+    <h2 class="section-title text-gold"><i class="fas fa-tags"></i> Pricing & Packages</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem; justify-content: center;">
+      <div class="card-cosmic" style="flex:1 1 200px; padding:1.8rem; text-align:center;"><h4>Standard Styling</h4><p>Cut + Style</p><span class="text-gold" style="font-size:1.6rem;">₹499</span></div>
+      <div class="card-cosmic" style="flex:1 1 200px; padding:1.8rem; text-align:center; border-color:#D4AF37;"><h4>Festive Combo</h4><p>Color + Keratin</p><span class="text-gold" style="font-size:1.6rem;">₹1,899</span><br><span style="background:#D4AF37; color:#0d0a0f; padding:0 14px; border-radius:30px;">trending</span></div>
+      <div class="card-cosmic" style="flex:1 1 240px; padding:1.8rem; text-align:center; position:relative; border:2px solid #D4AF37;"><span style="position:absolute; top:-10px; right:10px; background:#D4AF37; color:#0d0a0f; padding:0 16px; border-radius:30px; font-weight:600;">Most Popular</span><h4>Eclipsa Royal Signature</h4><p>Makeup + Hair + Spa</p><span class="text-gold" style="font-size:1.8rem;">₹4,499</span></div>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section id="booking" style="padding: 2rem 1.5rem; max-width: 700px; margin: 0 auto;">
+    <h2 class="section-title text-gold"><i class="fas fa-pen-fancy"></i> Quick Appointment</h2>
+    <form id="bookingForm" class="card-cosmic" style="padding: 2rem; margin-top: 1.5rem;">
+      <div style="display:flex; flex-direction:column; gap:1.2rem;">
+        <input type="text" id="name" placeholder="Full Name" required style="background:#1f1b18; border:1px solid #333; padding:0.9rem 1.2rem; border-radius:40px; color:#ede8e3;" />
+        <input type="tel" id="phone" placeholder="Phone Number" required style="background:#1f1b18; border:1px solid #333; padding:0.9rem 1.2rem; border-radius:40px; color:#ede8e3;" />
+        <select id="service" style="background:#1f1b18; border:1px solid #333; padding:0.9rem 1.2rem; border-radius:40px; color:#ede8e3;">
+          <option value="hair">Hair Studio</option><option value="skin">Skincare</option><option value="makeup">Bridal Makeup</option><option value="pamper">Pampering Rituals</option>
+        </select>
+        <button type="submit" class="btn-gold" style="padding:1rem; border-radius:60px; font-size:1.1rem;"><i class="fas fa-check-circle"></i> Confirm Booking</button>
+      </div>
+    </form>
+    <div id="successPopup" style="display:none; background:#1f1b18; padding:1.5rem; border-radius:40px; border:1px solid #D4AF37; text-align:center; margin-top:1.5rem;"><i class="fas fa-check-circle text-gold" style="font-size:2.4rem;"></i><h3>Booking Confirmed!</h3><p>We'll reach out shortly.</p></div>
+  </section>
+
+  <!-- MAP -->
+  <section id="contact" style="padding: 2rem 1.5rem; max-width: 1200px; margin: 0 auto;">
+    <h2 class="section-title text-gold"><i class="fas fa-map-pin"></i> Find Us</h2>
+    <div class="map-container" style="margin-top:1.5rem;">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3681.6!2d88.3456!3d22.6789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDQwJzQ0LjAiTiA4OMKwMjAnNDQuMCJF!5e0!3m2!1sen!2sin!4v1610000000000" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p style="margin-top:1rem; background:rgba(0,0,0,0.3); padding:0.8rem 1.5rem; border-radius:40px; border-left:4px solid #D4AF37;"><i class="fas fa-location-dot text-gold"></i> Maya Enclave, BL-SVC Ground Floor S-06, 358, Indira Gandhi Rd, <strong>opposite Kotak Mahindra Bank, near MORE Shopping Mall</strong>, Konnagar, WB 712235</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" style="padding: 2rem 1.5rem; margin-top: 2rem; text-align: center;">
+    <div style="max-width: 1000px; margin:0 auto; display: flex; flex-wrap: wrap; gap: 1.8rem; justify-content: space-between; align-items: center;">
+      <div><i class="fas fa-phone text-gold"></i> <a href="tel:+919681247705" style="color:#ede8e3; text-decoration:none;">096812 47705</a></div>
+      <div><i class="fas fa-clock text-gold"></i> Mon–Sat · 11:00 AM – 8:30 PM</div>
+      <div><i class="fas fa-map-pin text-gold"></i> Maya Enclave, opp. Kotak Bank</div>
+      <div style="display:flex; gap:1.4rem; font-size:1.6rem;"><i class="fab fa-instagram" style="color:#ede8e3; opacity:0.6;"></i><i class="fab fa-facebook" style="color:#ede8e3; opacity:0.6;"></i><i class="fab fa-youtube" style="color:#ede8e3; opacity:0.6;"></i></div>
+    </div>
+    <div style="margin-top:1.8rem; border-top:1px solid #2a2522; padding-top:1.2rem; font-size:0.8rem; opacity:0.5;">© Eclipsa The Family Saloon · Konnagar</div>
+  </footer>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <a href="https://wa.me/919681247705" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+  <!-- VIDEO MODAL -->
+  <div class="video-modal" id="videoModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeModal">&times;</span>
+      <video id="modalVideo" controls playsinline></video>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // booking form success
+      const form = document.getElementById('bookingForm');
+      const popup = document.getElementById('successPopup');
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        popup.style.display = 'block';
+        form.reset();
+        setTimeout(() => { popup.style.display = 'none'; }, 4000);
+      });
+
+      // video modal
+      const modal = document.getElementById('videoModal');
+      const modalVideo = document.getElementById('modalVideo');
+      const closeBtn = document.getElementById('closeModal');
+      const videoCards = document.querySelectorAll('.gallery-item[data-video]');
+
+      videoCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+          const src = this.getAttribute('data-video');
+          if (src) {
+            modalVideo.src = src;
+            modal.classList.add('active');
+            modalVideo.play().catch(() => {});
+          }
+        });
+      });
+
+      function closeModal() {
+        modal.classList.remove('active');
+        modalVideo.pause();
+        modalVideo.src = '';
+      }
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
